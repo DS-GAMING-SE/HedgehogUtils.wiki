@@ -1,15 +1,19 @@
 # Entity States
-The HedgehogUtils.Boost.EntityStates namespace contains the base for the entity states needed for the boost skill. You will need to make your own entity states built off of each one.
-## BoostEnter
-This entity state should be the activation state of the skill. The BoostEnter state itself never should last for more than a frame. Its only purpose is to decide which of the other Boost entity states you should start as when you first use the skill.
+The HedgehogUtils.Boost.EntityStates namespace contains the base for the entity states needed for the boost skill. Most of the skill is handled by the Boost entity state, so if you're making your own version of the skill, you will definitely need to make a new entity state based on that.
 ## Boost
-This is the entity state primarily used for the Boost skill. ---.
+This is the entity state primarily used for the Boost skill. Any running around or air-boosting is part of this skill. Air-boosting is determined by the BoostSkillDef before the entity state starts. This state requires a buff to override the buff property. This buff will be what actually increases your movement speed.
 ## BoostIdle
-This is the entity state used for when you're standing still while boosting. An important thing to note about this skill is the EnterBoost method, which should set your next state to a type matching your skill's Boost entity state.
+This is the entity state used for when you're standing still while holding the boost skill.
 ## Brake
----.
+This is the entity state for when you quickly stop moving while holding the boost skill or when you turn around too fast while boosting. This state is usually activated by not having any movement input but still holding the boost skill. Generally, when you trigger the Brake state by turning in a 180 too fast, you actually enter the Brake state twice. Once from the moment you let go of the forward direction, you're not inputting any movement. The turning around animation is from the Brake state starting a second time when you input in the opposite direction while braking.
+
+# SkillDef
+The Boost skill has multiple entity states, Boost, BoostIdle, and Brake, which you start as and switch between as you use the move. The custom SkillDefs, BoostSkillDef or RequiresFormBoostSkillDef, determine whether to start in the Boost state or the BoostIdle state when you use the move. It is also used as the reference to what your other Boost related entity states you should use. The Boost state is the default activation state of the SkillDef. The BoostIdle and Brake entity states are properties on the SkillDef. The BoostSkillDef also is what decides whether you are air-boosting when you enter the Boost entity state
+
 # Boost Logic
 This component is what controls the boost meter. This component is necessary for any character with a Boost skill. This component does not handle displaying the boost meter's UI on screen.
+# Boost Stat Calculation
+The movement speed increase of the Boost is calculated in a very specific way. Part of the movement speed buff is given as an increase to your base movement speed instead of being a normal multiplicative increase. This way, the boost's speed increase will multiply on top of other movement buffs instead of adding on top of them. This makes the boost's speed increase stronger and more significant when you have lots of other movement items. The BoostStats method in BoostLogic increases your movement speed in this way so it should be used in your RecalculateStats event to give the speed increase if you have your boost buff
 # Boost Meter
 --- ima be real i'm not sure how to handle boost meter for hedgehogutils. not decided if I will just take the one from Sonic and make it part of this mod
 # Assets
