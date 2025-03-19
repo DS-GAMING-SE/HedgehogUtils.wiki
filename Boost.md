@@ -12,7 +12,7 @@ The Boost skill has multiple entity states, Boost, BoostIdle, and Brake, which y
 
 # Boost Logic
 This component is what controls the boost meter. This component is necessary for any character with a Boost skill. This component does not handle displaying the boost meter's UI on screen.
-# Boost Stat Calculation
+## Boost Stat Calculation
 The movement speed increase of the Boost is calculated in a very specific way. Part of the movement speed buff is given as an increase to your base movement speed instead of being a normal multiplicative increase. This way, the boost's speed increase will multiply on top of other movement buffs instead of adding on top of them. This makes the boost's speed increase stronger and more significant when you have lots of other movement items. The BoostStats method in BoostLogic increases your movement speed in this way so it should be used in your RecalculateStats event to give the speed increase if you have your boost buff
 # Boost Meter
 --- ima be real i'm not sure how to handle boost meter for hedgehogutils. not decided if I will just take the one from Sonic and make it part of this mod
