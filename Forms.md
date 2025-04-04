@@ -60,7 +60,8 @@ FormDefs store the following information...
                 // the list is a white list (allow any on list) or not (deny any on list)
                 AllowedBodyList,
 
-                // The default key bind for transforming into this form
+                // The default key bind for transforming into this form.
+                // If no key bind is set, then the form will not be able to be activated unless a custom way of activating it is implemented
                 defaultKeyBind
 
                 // THIS VALUE IS SET AUTOMATICALLY. The index of this FormDef in the FormCatalog. Use this if you need to network a FormDef
@@ -70,9 +71,9 @@ FormDefs store the following information...
 All FormDefs created are kept in an array in the FormCatalog. All FormDefs need to be added when the game is opening. Once the FormCatalog is initialized, it cannot be changed. No FormDefs can be added, removed, or have their order in the array changed once initialized. FormDefs are ordered in the catalog in alphabetical order by name token. 
 
 The index of the FormDef in the catalog, aka the FormIndex, is a constant number that can be used to identify a form. Use FormIndex if you need to network a FormDef. You can get a FormDef's FormIndex using the formIndex get-only property. You can get the FormDef from the index using the Forms.GetFormDef(FormIndex) method. NetworkingStuff.cs adds extensions for the NetworkWriter and NetworkReader classes letting you Write(FormIndex) and ReadFormIndex() for networking.
-### SuperSonicComponent
+### FormComponent
 unfinished
-### SonicForms EntityStateMachine
+### HedgehogUtilsForms EntityStateMachine
 unfinished
 ### FormHandler
 The FormHandler is an object separate from all Survivors. There is one for each FormDef. They are created at the start of each stage and always persist until the end of the stage. --unfinished
@@ -84,3 +85,5 @@ By default, all bodies that pass a bare minimum couple of checks will be able to
 See the [Adding Skins](https://github.com/DS-GAMING-SE/Sonic/wiki/Adding-Skins) section for changing the mesh and material of a survivor when super
 ### Super Animation Replacements
 The super sonic animations are controlled by a float in the animator called "isSuperFloat". This value will only ever be 0 or 1, 1 being if you're in a super form. Use blend trees on your animations that will blend between the normal versions of your animations and the super versions of them.
+### Chaos Emerald Spawning
+By default, Chaos Emeralds will only spawn during a run if someone is playing as a Sonic character. This is determined using the HedgehogUtils.Forms.SuperForm.SuperFormDef's chaosEmeraldSpawningBodies array that contains a list of body names of survivors that should spawn Chaos Emeralds. At any point after HedgehogUtils has loaded, use the AddChaosEmeraldSpawningCharacter method to add the body name of your survivor if you want them to spawn Chaos Emeralds.
