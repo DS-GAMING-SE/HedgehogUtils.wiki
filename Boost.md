@@ -9,9 +9,16 @@ This is the entity state for when you quickly stop moving while holding the boos
 
 # SkillDef
 The Boost skill has multiple entity states, Boost, BoostIdle, and Brake, which you start as and switch between as you use the move. The custom SkillDefs, BoostSkillDef or RequiresFormBoostSkillDef, determine whether to start in the Boost state or the BoostIdle state when you use the move. It is also used as the reference to what your other Boost related entity states you should use. The Boost state is the default activation state of the SkillDef. The BoostIdle and Brake entity states are properties on the SkillDef. The BoostSkillDef also is what decides whether you are air-boosting when you enter the Boost entity state
-
+### activationState
+Should be a variant of the Boost EntityState. Do NOT use the Boost EntityState directly from HedgehogUtils as part of your skill. Make a subclass of it and change the buff property at least.
+### boostIdleState
+Should be a variant of the BoostIdle EntityState. Can be the BoostIdle EntityState directly from HedgehogUtils
+### brakeState
+Should be a variant of the Brake EntityState. Can be the BoostIdle EntityState directly from HedgehogUtils
+### boostHUDColor
+The color of the filled in boost meter HUD.
 # Boost Logic
-This component is what controls the boost meter. This component is necessary for any character with a Boost skill. This component does not handle displaying the boost meter's UI on screen.
+This component is what controls the boost meter. This component is necessary for any character with a Boost skill. This component does not handle displaying the boost meter's UI on screen, however it is what provides a lot of the values that the boost meter's UI will use.
 ## Boost Stat Calculation
 The movement speed increase of the Boost is calculated in a very specific way. Part of the movement speed buff is given as an increase to your base movement speed instead of being a normal multiplicative increase. This way, the boost's speed increase will multiply on top of other movement buffs instead of adding on top of them. This makes the boost's speed increase stronger and more significant when you have lots of other movement items. The BoostStats method in BoostLogic increases your movement speed in this way so it should be used in your RecalculateStats event to give the speed increase if you have your boost buff
 # Boost Meter
