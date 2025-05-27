@@ -20,17 +20,20 @@ Should be a variant of the Brake EntityState. Can be the BoostIdle EntityState d
 ### boostHUDColor
 The color of the filled in boost meter HUD.
 # Boost Logic
-This component is what controls the boost meter. This component is necessary for any character with a Boost skill. This component does not handle displaying the boost meter's UI on screen, however it is what provides a lot of the values that the boost meter's UI will use.
-## Boost Stat Calculation
+This component is what controls how much boost you have and what values the boost meter HUD should display. This component is necessary for any character with a Boost skill. The amount of boost you have is handled by the server.
+### Boost Stat Calculation
 The movement speed increase of the Boost is calculated in a very specific way. Part of the movement speed buff is given as an increase to your base movement speed instead of being a normal multiplicative increase. This way, the boost's speed increase will multiply on top of other movement buffs instead of adding on top of them. This makes the boost's speed increase stronger and more significant when you have lots of other movement items. 
 
 The **BoostStats method in BoostLogic** increases your movement speed in this way so it should be used in your **RecalculateStats event** to give the speed increase if you have your boost buff
+
+### alwaysMaxBoost
+alwaysMaxBoost is a bool that, if true, will keep the boost meter filled to the max and make it display the infinity symbol. Sonic uses this to have infinite boost while his Super form is active. This is **not** the same as what happens if you get enough cooldown reduction to make your boost infinite. That is done directly in the Boost HUD by comparing your BoostLogic's boostRegen and boostMeterDrain.
 # Boost Meter
 The boost meter is always part of the HUD, though it is only visible if you are viewing a character that has the **BoostLogic** component. Everything you need for the boost meter should be handled automatically by BoostLogic and the color value defined in your SkillDef. 
 
-Functionally speaking, the meter is made of two parts. One is the actual meter that the player can see, which is under the HUD's crosshair. The other part is the component that controls the meter, which is on the main HUD object.
+Functionally speaking, the meter is made of two parts. One is the actual meter that the player can see, which is under the HUD's CrosshairCanvas. The other part is the component that controls the meter, which is on the main HUD object.
 
-If you want to add something extra to the boost meter, you'll need to make your own HUD element. For example, Sonic's power boost particle effects are set up a very similar way to the boost meter, being made up of a visible particle system and a component on the HUD object that controls the particles. Sonic's power boost particle system parents itself to the boost meter.
+If you want to add something extra to the boost meter, you'll need to make your own HUD element. For example, Sonic's power boost particle effects are set up a very similar way to the boost meter, being made up of a visible particle system and a component on the HUD object that controls the particles. Sonic's power boost particle system parents itself to the boost meter so that both will be in the same place, but they are effectively two separate HUD elements.
 # Assets
 The VFX for boosting can be generated in code using methods provided in HedgehogUtils.Assets. All you need to do to create the new VFX prefabs is to put in values for size, alpha, color, etc.
 ## CreateNewBoostFlash
