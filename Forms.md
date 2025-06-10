@@ -18,9 +18,9 @@ FormDefs store the following information...
                 // Whether the form requires having certain items to transform. These items will be defined later
                 requiresItems,
 
-                // Whether the items needed for this form can be shared between players
+                // If transformation requirements, such as needed items and max amount of times you can transform, will be shared amongst all players. 
                 // This allows players to transform if all items are collected but split up amongst players
-                shareItems,
+                shareRequirements,
 
                 // Whether all the items needed to transform will be consumed on use
                 consumeItems,
@@ -74,12 +74,12 @@ The index of the FormDef in the catalog, aka the FormIndex, is a constant number
 This is a component put on any body that could theoretically transform into a form. It keeps track of what form you're in and reads inputs for when you are pressing the button to change into a certain form. It handles changing your mesh, material, and animations to transformed variants. It also adds ItemTracker components for each form that needs items to be activated. Since forms generally are only meant to be used by players, the component is disabled by default for most things that aren't player controlled.
 
 This component also includes the OnFormChanged event. This event has two FormDefs, the first being the form you **used to** be in, and the second being the form you **are in now**.
-## HedgehogUtilsForms EntityStateMachine
+## "HedgehogUtilsForms" EntityStateMachine
 This is the entity state machine that is added to all characters that could theoretically transform into a form. This state machine always uses entity states subclasses of FormStateBase. Entity states used here are meant for any passive effects of a form. Making your own FormStateBase is a good way of adding whatever code you want to a form.
 ## FormHandler
-The FormHandler is an object that is not attached to any characters. There is one for each FormDef. They are created at the start of each stage and always persist until the end of the stage. They keep track of information that includes all players, such as whether all players combined have enough items needed for a certain form and how many times total someone has transformed into a certain form that stage.
+The FormHandler is an object that exists by itself and is not attached to any characters. There is one for each FormDef. They are created at the start of each stage and always persist until the end of the stage. They keep track of information that includes all players, such as whether all players combined have enough items needed for a certain form and how many times collectively players have transformed into a certain form that stage.
 # Creating a new Super form
-If you want to create a mod that adds a new form, I highly recommend starting from this example mod (not on github yet so I don't have a link). This mod adds two new forms to the game and explains some technical details along the way.
+If you want to create a mod that adds a new form, I highly recommend starting from this example mod **(not on github yet so I don't have a link)**. This mod adds two new forms to the game and explains some technical details along the way.
 
 The short answer on how to make a new form is this
 1. Create a new buff that will be used for your form. Any stat changes from the form should be applied through this buff.
