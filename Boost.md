@@ -1,10 +1,10 @@
 # Entity States
 The HedgehogUtils.Boost.EntityStates namespace contains the base for the entity states needed for the boost skill. Most of the skill is handled by the Boost entity state, so if you're making your own version of the skill, you will definitely need to make a new entity state based on that.
-## Boost
+### Boost
 This is the entity state primarily used for the Boost skill. Any **running around or air-boosting** is part of this skill. Air-boosting is determined by the BoostSkillDef before the entity state starts. This state requires a buff to override the buff property. This buff will be what actually increases your movement speed.
-## BoostIdle
+### BoostIdle
 This is the entity state used for when you're **standing still** while holding the boost skill.
-## Brake
+### Brake
 This is the entity state for when you **quickly stop moving** while holding the boost skill or **when you turn around too fast while boosting**. This state is usually activated by not having any movement input but still holding the boost skill. 
 
 Generally, when you trigger the Brake state by turning in a 180 too fast, you actually enter the Brake state twice. Once from the moment you let go of the forward direction, you're not inputting any movement. The turning around animation is from the Brake state starting a second time when you input in the opposite direction while braking.
