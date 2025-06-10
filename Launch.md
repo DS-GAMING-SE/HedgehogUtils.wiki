@@ -13,4 +13,4 @@ The simplest way to give a character the ability to launch enemies is using the 
 ## Manual
 Using the LaunchManager class, you can use the Launch method to trigger launches manually. The method must be used server-side. Using the method directly will bypass the mass limit and any aim adjusting.
 # Extra Technical Information
-Launch uses Risk of Rain's VehicleSeat system, the same system used for Volcanic Egg, Eccentric Vase, and most modded survivors with command grabs. Though I refer to it as a launch _projectile_, it does not use any of Risk of Rain 2's built in projectile classes.
+Launch uses Risk of Rain's VehicleSeat system, the same system used for Volcanic Egg, Eccentric Vase, and most modded survivors with command grabs. Though I refer to it as a launch _projectile_, it does not use any of Risk of Rain 2's built in projectile classes and won't be recognized as a projectile by in-game things, like Captain Microbots.
