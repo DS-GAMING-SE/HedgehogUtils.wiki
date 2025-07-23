@@ -104,5 +104,3 @@ ref Forms.superSonicDef);
 ```
 ## Super Animation Replacements
 The super sonic animations are controlled by a float in the animator called "isSuperFloat". This value will only ever be 0 or 1, 1 being if you're in a super form. Use blend trees on your animations that will blend between the normal versions of your animations and the super versions of them.
-## Chaos Emerald Spawning
-By default, Chaos Emeralds will only spawn during a run if someone is playing as a Sonic character. This is determined using the HedgehogUtils.Forms.SuperForm.SuperFormDef's chaosEmeraldSpawningBodies array that contains a list of body names of survivors that should spawn Chaos Emeralds. At any point in time after HedgehogUtils has loaded, use the AddChaosEmeraldSpawningCharacter method to add the body name of your survivor if you want them to spawn Chaos Emeralds.
