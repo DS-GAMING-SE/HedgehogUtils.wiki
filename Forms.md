@@ -4,68 +4,60 @@ There are two parts of survivors that keep track of their forms. There's the For
 Stores some basic information about your Form. FormDefs must be created when the game is first opened and loading and cannot be made in the middle of gameplay. Use the Forms.CreateFormDef and fill in the information needed to create your FormDef. Then, use the FormCatalog.AddFormDefs() method to add any FormDefs you created to the catalog.
 
 FormDefs store the following information...
+### name
+Name token of the form. This is an internal name and won't be seen by players. The actual name that players will see will be assigned in the Language.cs file.
 
-                // Name token of the form. This is an internal name and won't be seen by players
-                // The actual name that players will see will be assigned in the Language.cs file
-                name,
+### buff
+The buff that will be applied when transformed. This should be a unique buff used only for this form.
 
-                // The buff that will be applied when transformed. This should be a unique buff used only for this form
-                buff,
+### duration
+Duration of the form in seconds. If 0 or less, the form will not have a timer.
 
-                // Duration of the form in seconds. If 0 or less, the form will not have a timer
-                duration,
+### requiresItems
+Whether the form requires having certain items to transform. The specific items will be defined later.
 
-                // Whether the form requires having certain items to transform. These items will be defined later
-                requiresItems,
+### shareRequirements
+If transformation requirements, such as needed items and max amount of times you can transform, will be shared amongst all players. This allows players to transform if all items are collected but split up amongst players.
 
-                // If transformation requirements, such as needed items and max amount of times you can transform, will be shared amongst all players. 
-                // This allows players to transform if all items are collected but split up amongst players
-                shareRequirements,
+### consumeItems
+Whether all the items needed to transform will be consumed on use.
 
-                // Whether all the items needed to transform will be consumed on use
-                consumeItems,
+### maxTransforms
+The number of times a player is allowed to transform into this form per stage. If 0 or less, there is no limit.
 
-                // The number of times a player is allowed to transform into this form per stage. If 0 or less, there is no limit
-                maxTransforms,
+### invincible
+Whether players are invincible while transformed.
 
-                // Whether players are invincible while transformed
-                invincible,
+### flight
+Whether players can fly while transformed. If your form allows flying, I highly recommend hooking RecalculateStats and increasing the acceleration stat, otherwise flying feels terrible.
 
-                // Whether players can fly while transformed
-                // If your form allows flying, I highly recommend hooking RecalculateStats and increasing the acceleration stat, otherwise flying feels terrible
-                flight,
+### superAnimations
+Whether Sonic (or other compatible characters) will have unique Super form animations while in this form.This includes "flying" in his idles and movement, as well as other animations made under the assumption that his quills are pointing up.
 
-                // Whether Sonic will have his Super Sonic animations while in this form
-                // This includes "flying" in his idles and movement, as well as other animations made under the assumption that his quills are pointing up
-                superAnimations,
+### formState
+The entity state that handles the Form itself. Used on the HedgehogUtilsForms state machine.
 
-                // The entity state that handles the Form itself. Used on the SonicForms state machine
-                formState,
+### transformState
+The entity state for the transforming animation. Used on the Body state machine.
 
-                // The entity state for the transforming animation. Used on the Body state machine
-                transformState,
+### renderDictionary
+A dictionary containing the material and mesh swaps for characters who have a unique change in appearance when transforming.
 
-                // A dictionary containing the material and mesh swaps for characters who have a unique change in appearance when transforming
-                renderDictionary
+### handlerComponent
+The type of FormHandler used to keep track of this form. Put typeof(FormHandler) here unless you need to custom make a formhandler. Custom handlers are usually for extra specific transforming requirements that aren't covered normally.
 
-                // The type of FormHandler used to keep track of this form.
-                // Put typeof(FormHandler) here unless you need to custom make a formhandler
-                // Custom handlers are usually for extra specific transforming requirements that aren't covered normally
-                handlerComponent,
+### allowedBodyList
+What is allowed to transform into this form? Body names refer to the internal name of the survivor/enemy. Be sure to check the names because they often aren't the same as the real name of the character. This uses the AllowedBodyList struct, containing an array of strings (bodyNames) and a bool determining whether. The list is a white list (allow any on list) or not (deny any on list).
 
-                // What is allowed to transform into this form? Body names refer to the internal name of the survivor/enemy
-                // Be sure to check the names because they often aren't the same as the real name of the character
-                // This uses the AllowedBodyList struct, containing an array of strings (bodyNames) and a bool determining whether
-                // the list is a white list (allow any on list) or not (deny any on list)
-                AllowedBodyList,
+### defaultKeyBind
+The default key bind for transforming into this form. If no key bind is set, then the form will not be able to be activated unless a custom way of activating it is implemented
 
-                // The default key bind for transforming into this form.
-                // If no key bind is set, then the form will not be able to be activated unless a custom way of activating it is implemented
-                defaultKeyBind
+### formIndex
+THIS VALUE IS SET AUTOMATICALLY. The index of this FormDef in the FormCatalog. Use this if you need to network a FormDef. See the FormCatalog section for more information
 
-                // THIS VALUE IS SET AUTOMATICALLY. The index of this FormDef in the FormCatalog. Use this if you need to network a FormDef
-                // See the FormCatalog section for more information
-                formIndex
+### enabled
+A function that decides whether the FormHandler of this form will be created at the beginning of the stage, thus making the form usable. Use this for any enabling or disabling of forms via config, artifacts, or any other arbitrary reason that would keep a form unobtainable for an entire stage or run. By default, this checks whether any player is playing as a character that is able to use the form using the AnySelectedSurvivorCanUseForm method. The Super form's Artifact of Chaos Emeralds uses this to disable the Super form.
+
 ## FormCatalog
 All FormDefs created are kept in an array in the FormCatalog. All FormDefs need to be added when the game is opening. Once the FormCatalog is initialized, it cannot be changed. No FormDefs can be added, removed, or have their order in the array changed once initialized. FormDefs are ordered in the catalog in alphabetical order by name token. 
 
@@ -75,7 +67,7 @@ This is a component put on any body that could theoretically transform into a fo
 
 This component also includes the OnFormChanged event. This event has two FormDefs, the first being the form you **used to** be in, and the second being the form you **are in now**.
 ## "HedgehogUtilsForms" EntityStateMachine
-This is the entity state machine that is added to all characters that could theoretically transform into a form. This state machine always uses entity states subclasses of FormStateBase. Entity states used here are meant for any passive effects of a form. Making your own FormStateBase is a good way of adding whatever code you want to a form.
+This is the entity state machine that is added to all characters that could theoretically transform into a form. This state machine always uses entity states subclasses of FormStateBase. Entity states used here are meant for any passive effects of a form. Making your own Entity State based on FormStateBase is a good way of adding whatever code you want to a form.
 ## FormHandler
 The FormHandler is an object that exists by itself and is not attached to any characters. There is one for each FormDef. They are created at the start of each stage and always persist until the end of the stage. They keep track of information that includes all players, such as whether all players combined have enough items needed for a certain form and how many times collectively players have transformed into a certain form that stage.
 # Creating a new Super form
