@@ -12,6 +12,10 @@ The simplest way to give a character the ability to launch targets is using the 
 * **Proc Coefficient:** Proc coefficient will be a multiplier of the launch's duration. The higher the proc coefficient, the longer the launch projectile will last. If the proc coefficient of the move is below 0.3, the launch will fail.
 ## Manual
 Using the LaunchManager class, you can use the Launch method to trigger launches manually. The method must be used server-side. Using the method directly will bypass the mass limit and any aim adjusting, and will let you have more direct control over the stats of the launch projectile.
+### TargetCanBeLaunched
+This method determines whether a given CharacterBody should be able to be launched. It checks for things like the launch body blacklist, knockback immunity, current body state interrupt priority, and whether the target has been launched very recently. There is an **out** parameter that returns the LaunchProjectileController that the target is currently in if they have been launched very recently. This method happens within LaunchManager.Launch. All launches, whether through damagetypes or called manually, must pass this check.
+### AttackCanLaunch
+This method determines whether an attack should be able to launch a given CharacterBody. This handles things like checking the mass of the target. This method is used to check if a target can be launched when hit by a move with a launch damagetype. This method itself does not check for the launch damagetypes, so feel free to use this method for any of your own implementations of launching
 # Extra Technical Information
 Targets that are currently being launched will be given the **launchedBuff**, aka "bdHedgehogLaunch". Checking for this buff is the easiest way to check if something is currently being launched.
 
