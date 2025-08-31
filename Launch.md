@@ -19,6 +19,8 @@ This method determines whether an attack should be able to launch a given Charac
 # Extra Technical Information
 Targets that are currently being launched will be given the **launchedBuff**, aka "bdHedgehogLaunch". Checking for this buff is the easiest way to check if something is currently being launched.
 
+If you're adding the ability to Launch to a skill, you can find the token for the Launch keyword in the **Language.cs** file
+
 Launch uses Risk of Rain's VehicleSeat system, the same system used for Volcanic Egg, Eccentric Vase, and most modded survivors with command grabs. Though I refer to it as a launch _projectile_, it does not use any of Risk of Rain 2's built in projectile classes and won't be recognized as a projectile by in-game things, like Captain Microbots.
 
 Launching a target that is already being launched will not create a new vehicle, instead it will redirect the current vehicle and update it with the stats of the new launch.
