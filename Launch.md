@@ -11,7 +11,7 @@ The simplest way to give a character the ability to launch targets is using the 
 * **Crit:** All damage from the launched projectile will be a crit if the attack that triggered the launch was a crit
 * **Proc Coefficient:** Proc coefficient will be a multiplier of the launch's duration. The higher the proc coefficient, the longer the launch projectile will last. If the proc coefficient of the move is below 0.3, the launch will fail.
 
-There is also a DamageType called **removeLaunchAutoAim** which does exactly what it sounds like if that DamageType and one of the normal Launch DamageTypes are applied to the same attack.
+There is also a DamageType called **removeLaunchAutoAim** which does exactly what it sounds like if that DamageType and one of the normal Launch DamageTypes are applied at the same time.
 ## Manual
 Using the LaunchManager class, you can use the Launch method to trigger launches manually. The method must be used server-side. Using the method directly will bypass the mass limit and any aim adjusting, and will let you have more direct control over the stats of the launch projectile.
 ### TargetCanBeLaunched
