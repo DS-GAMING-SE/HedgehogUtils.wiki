@@ -71,7 +71,7 @@ This is the entity state machine that is added to all characters that could theo
 ## FormHandler
 The FormHandler is an object that exists by itself and is not attached to any characters. There is one for each FormDef. They are created at the start of each stage and always persist until the end of the stage. They keep track of information that includes all players, such as whether all players combined have enough items needed for a certain form and how many times collectively players have transformed into a certain form that stage.
 # Creating a new Super form
-If you want to create a mod that adds a new form, I highly recommend starting from this example mod **REMEMBER TO PUT LINK HERE**. This mod adds two new forms to the game and explains some technical details along the way.
+If you want to create a mod that adds a new form, I highly recommend looking into this mod [BungusSuperForms](https://github.com/DS-GAMING-SE/BungusSuperFormsRoR2) I made as an example of how to make forms. This mod adds two new forms to the game and explains some technical details along the way. Feel free to copy the repository and build off of it if that helps
 
 The short answer on how to make a new form is this
 1. Create a new buff that will be used for your form. Any stat changes from the form should be applied through this buff.
