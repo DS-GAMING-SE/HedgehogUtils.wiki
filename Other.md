@@ -17,7 +17,7 @@ This component attempts to keep high movement speed characters from randomly pop
 This object is used for handling the Shadow/Chaos style teleporting effect. You can see this effect in game by using Drifter's Repossess to throw a Chaos Emerald at an enemy. This is an object that is instantiated at the beginning of every stage. Here are ways you can use this object to teleport someone
 ```cs
 // This is the default teleport method. 
-// This will automatically determine the speed of the teleporting animation based on the size/HullClassification of the target
+// This will automatically determine the speed of the teleporting animation based on the HullClassification of the target
 HedgehogUtils.Miscellaneous.ChaosSnapManager.instance.Teleport(target, teleportFootPosition);
 
 // Here is a similar method but it gives you control over the speed of the animation
