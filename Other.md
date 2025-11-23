@@ -12,11 +12,28 @@ This file has the RecalculateStatsAPI event that applies the stat changes from t
 
 ## StayOnGround
 This component attempts to keep high movement speed characters from randomly popping up off the ground. It doesn't work that well, but it's better than nothing.
+
+## ChaosSnapManager
+This object is used for handling the Shadow/Chaos style teleporting effect. You can see this effect in game by using Drifter's Repossess to throw a Chaos Emerald at an enemy. This is an object that is instantiated at the beginning of every stage. Here are ways you can use this object to teleport someone
+```cs
+// This is the default teleport method. 
+// This will automatically determine the speed of the teleporting animation based on the size/HullClassification of the target
+HedgehogUtils.Miscellaneous.ChaosSnapManager.instance.Teleport(target, teleportFootPosition);
+
+// Here is a similar method but it gives you control over the speed of the animation
+HedgehogUtils.Miscellaneous.ChaosSnapManager.instance.Teleport(target, teleportFootPosition, startDuration, endDuration);
+
+// This is what the Chaos Emeralds thrown by Drifter use to teleport targets
+// In Drifter's case, the minDistance is 30f and the maxDistance is 50f
+HedgehogUtils.Miscellaneous.ChaosSnapManager.instance.TeleportBodyToRandomNode(target, minDistance, maxDistance);
+```
+You can also create the teleport VFX on its own using the static **TeleportVFX** method. This will create the networked particle effect as well as apply the TemporaryOverlay (glowing effect on the body itself). The scaling of the duration of the particle and the TemporaryOverlay are both handled by the **ChaosSnapVFX** component put on the vfx particle object.
+
 # Helpers
 ## SuperFormText
 Returns the string you give it but recolored bright yellow to match other Super form related descriptions.
 ## Flying
-This is a quick and small method that checks whether a character is flying. Be sure to cache the ICharacterFlightParameterProvider if you're going to be checking it multiple times within an entitystate/component/whatever.
+This is a quick and small method that checks whether a character is flying. Be sure to cache the ICharacterFlightParameterProvider if you're going to be checking it multiple times within an entitystate/component/whatever. I only realized until way after making this that the CharacterMotor has an isFlying bool, making this method useless outside of ultra-niche scenarios
 ## EndChrysalis
 If Milky Chrysalis ends while you're in the air, you'll very slowly fall until you touch the ground. This effect prevents your Y velocity from going below a certain number, which is quite annoying for using skills where you want to move downwards, such as Sonic's homing attack. This method ends that slow falling state immediately.
 ## CopySkillDef
