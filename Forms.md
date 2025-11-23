@@ -83,7 +83,7 @@ The short answer on how to make a new form is this
 By default, all bodies that pass a bare minimum couple of checks will be given a FormComponent and will be able to transform into any form they're allowed to. These are ways you can add optional extra flair to one of your own Survivors when they transform
 # Custom Support For Forms
 ## Custom Model
-This is how you add survivor-specific changes to your appearance when transforming into a form (i.e. Sonic turning gold and his quills spiking up). This can be made for any survivor and any form. This is done using the AddSkinForForm method in Forms.cs. The method takes three parameters: the name token of the skin, the RenderReplacements, and a ref of the FormDef.
+This is how you add survivor-specific changes to your appearance when transforming into a form (i.e. Sonic turning gold and his quills spiking up). This can be made for any survivor and any form. This is done using the AddSkinForForm method in Forms.cs. The method takes three parameters: the name token of the skin, the RenderReplacements, and a ref of the FormDef. This can only change the first default renderer in the character and won't affect any other renderers. If you want to change more renderers or do anything else unique with the visuals of your form's model, this system won't be enough. You should add a component to your character and write the code that can handle whatever changes you want.
 ### Render Replacements
 The mesh and material for a form are stored in a struct called a RenderReplacement. These will replace a survivor's default mesh and default material in their CharacterModel's baseRendererInfos[0] when they transform. The mesh or material can be null if you don't want them to change when transforming.
 ### Example
