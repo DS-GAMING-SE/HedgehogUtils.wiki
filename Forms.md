@@ -88,7 +88,7 @@ This is how you add survivor-specific changes to your appearance when transformi
 The mesh and material for a form are stored in a struct called a RenderReplacement. These will replace a survivor's default mesh and default material in their CharacterModel's baseRendererInfos[0] when they transform. The mesh or material can be null if you don't want them to change when transforming.
 ### Example
 Example of adding a new skin for the Super form.
-```
+```cs
 HedgehogUtils.Forms.Forms.AddSkinForForm(
 "DS_GAMING_EXAMPLE_SKIN_NAME_TOKEN", 
 new RenderReplacements { material = yourMaterial, mesh = yourMesh }, 
