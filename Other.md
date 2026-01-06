@@ -1,6 +1,8 @@
 # Miscellaneous
 ## DestroyOnExitForm
-This is a component made to destroy VFX if the character it is attached to leaves a given [Form.](https://github.com/DS-GAMING-SE/HedgehogUtils/wiki/Forms) This component only works on prefabs that have a RoR2 EffectComponent. It works by using the EffectComponent's rootObject, which should be the character it is attached to if you use EffectManager.SimpleMuzzleFlash or if you use effectData to parent the object to the character. The VFX that appears when the Super form is about to run out uses this component
+This is a component made to destroy VFX if the character it is attached to leaves a given [Form.](https://github.com/DS-GAMING-SE/HedgehogUtils/wiki/Forms) The VFX that appears when the Super form is about to run out uses this component
+
+This component only works on prefabs that have a RoR2 EffectComponent. It works by using the EffectComponent's rootObject, which should be the character it is attached to if you use EffectManager.SimpleMuzzleFlash or if you use effectData to parent the object to the character.
 
 ## MomentumPassive
 Adding this component to a character will give them the Momentum passive, as seen on Sonic. It raises or lowers the character's movement speed stat based on whether they're moving up hill or down hill. For flying characters (Determined using RoR2's ICharacterFlightParameterProvider component), speed is built up by moving in a straight line. The minimum and maximum speed multipliers of the passive are controlled by the maxSpeedMultiplier and minSpeedMultiplier properties of the component. Make a new class based on the MomentumPassive to change these values from the default.
@@ -29,9 +31,18 @@ HedgehogUtils.Miscellaneous.ChaosSnapManager.instance.TeleportBodyToRandomNode(t
 ```
 You can also create the teleport VFX on its own using the static **TeleportVFX** method. This will create the networked particle effect as well as apply the TemporaryOverlay (glowing effect on the body itself). The scaling of the duration of the particle and the TemporaryOverlay are both handled by the **ChaosSnapVFX** component put on the vfx particle object.
 
+## Death
+This is the entity state used for the death state of characters like Sonic. Like all death states, this should be set to the **deathState** in your character's **CharacterDeathBehaviour**. 
+
+It plays the **Death** animation state found in the **FullBody, Override** layer. The state automatically reads the duration of the death animation and uses that as the duration of the stage. As the animation is about to end, the character model will dither/fade out. The character model will be destroyed once the animation ends. 
+
+**You can use the state as is on whatever character you want**. Making a subclass of it should only be necessary if you want to change things such as the animation layer or how long the model fading away lasts.
+
 # Helpers
 ## SuperFormText
 Returns the string you give it but recolored bright yellow to match other Super form related descriptions.
+## wipIcon
+Returns the rich text string for the yellow wrench icon that old versions of RoR2 used to show that something is a work in progress
 ## Flying
 This is a quick and small method that checks whether a character is flying. Be sure to cache the ICharacterFlightParameterProvider if you're going to be checking it multiple times within an entitystate/component/whatever. I only realized until way after making this that the CharacterMotor has an isFlying bool, making this method useless outside of ultra-niche scenarios
 ## EndChrysalis
